@@ -1,0 +1,241 @@
+/* ============================================================
+   CoNceNTRATed. — style.css
+   品牌官網共用樣式
+   版面三種：Block（頁面骨架）、Flex（導覽列／配對列）、Grid（風味牆／照片牆）
+   RWD：手機 375px（預設）、桌機 1200px（@media min-width:1024px）
+   ============================================================ */
+
+/* ── 自訂字體 ── */
+@font-face {
+  font-family: 'Futura Md BT';
+  src: url('../fonts/Futura-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Futura Md BT';
+  src: url('../fonts/Futura-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'GenSen Rounded';
+  src: url('../fonts/GenSenRounded-M.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* ── 設計變數 ── */
+:root {
+  --lime:        #E6F151;   /* 萊姆綠（品牌色） */
+  --lime-soft:   #E6F151;
+  --lavender:    #A499C9;   /* 薰衣草紫（品牌色） */
+  --lavender-soft: #C7BFE0;
+  --lavender-bg:  #A499C9;
+  --cream:       #FAF8F2;
+  --ink:         #4A4458;   /* 主文字色（偏紫灰）*/
+  --ink-soft:    #8E87A0;
+  --white:       #FFFFFF;
+
+  --font-display: 'Futura Md BT', sans-serif;
+  --font-body:    'GenSen Rounded', 'Microsoft JhengHei', sans-serif;
+
+  --radius-sm: 10px;
+  --radius-md: 20px;
+  --radius-lg: 40px;
+  --trans: .3s ease;
+  --container: 1100px;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+.eng {
+  font-family: var(--font-display);
+  letter-spacing: .03em;
+}
+
+/* ============================================================
+   NAVBAR  (Flex 版型)
+   ============================================================ */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: var(--cream);
+  border-bottom: 1px solid rgba(74,68,88,.08);
+}
+
+.navbar-inner {
+  /* FLEX */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 14px 20px;
+}
+
+.nav-logo img { height: 34px; }
+
+.nav-links {
+  display: none; /* 手機隱藏，由漢堡選單取代 */
+  gap: 32px;
+}
+
+.nav-link {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  padding: 6px 2px;
+  border-bottom: 2px solid transparent;
+  transition: border-color var(--trans), color var(--trans);
+}
+.nav-link:hover,
+.nav-link.current { border-color: var(--lavender); color: var(--lavender); }
+
+.nav-toggle {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+}
+.nav-toggle span {
+  width: 22px;
+  height: 2px;
+  background: var(--ink);
+  border-radius: 2px;
+}
+
+/* 手機選單下拉 */
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  background: var(--cream);
+  border-top: 1px solid rgba(74,68,88,.08);
+  padding: 6px 20px 18px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-family: var(--font-display);
+  font-size: 15px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(74,68,88,.07);
+  color: var(--ink);
+}
+
+/* ============================================================
+   FOOTER (Flex 版型)
+   ============================================================ */
+.site-footer {
+  background: var(--ink);
+  color: var(--lavender-soft);
+  padding: 40px 20px 28px;
+  margin-top: 80px;
+}
+.footer-inner {
+  /* FLEX */
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: var(--container);
+  margin: 0 auto;
+  text-align: center;
+}
+.footer-logo img { height: 28px; margin: 0 auto; filter: brightness(0) invert(1); opacity: .9; }
+.footer-nav {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  font-family: var(--font-display);
+  font-size: 13px;
+}
+.footer-nav a { opacity: .8; transition: opacity var(--trans); }
+.footer-nav a:hover { opacity: 1; }
+.footer-note {
+  font-size: 12px;
+  opacity: .55;
+  letter-spacing: .02em;
+}
+
+/* ============================================================
+   共用：容器 / Section / 標題
+   ============================================================ */
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section { padding: 64px 0; }
+.section-tight { padding: 40px 0; }
+
+.eyebrow {
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--lavender);
+  margin-bottom: 10px;
+  display: block;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 28px;
+  color: var(--ink);
+  margin-bottom: 16px;
+  line-height: 1.3;
+}
+
+.section-lead {
+  font-size: 15px;
+  color: var(--ink-soft);
+  max-width: 560px;
+  line-height: 1.9;
+}
+
+.bilingual-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.bilingual-zh { font-size: 16px; color: var(--ink); line-height: 1.9; }
+.bilingual-en { font-family: var(--font-display); font-size: 13px; color: var(--ink-soft); letter-spacing: .02em; }
+
+/* ============================================================
+   RWD — 桌機（≥ 1024px）
+   ============================================================ */
+@media (min-width: 1024px) {
+  .nav-links { display: flex; }
+  .nav-toggle { display: none; }
+  .mobile-menu { display: none !important; }
+
+  .section { padding: 96px 0; }
+  .section-tight { padding: 56px 0; }
+
+  .section-title { font-size: 40px; }
+  .section-lead   { font-size: 17px; }
+
+  .footer-inner { flex-direction: row; justify-content: space-between; text-align: left; }
+  .footer-logo img { margin: 0; }
+}

@@ -1,0 +1,163 @@
+/* ============================================================
+   about.css — 關於／包裝頁專用樣式
+   ============================================================ */
+
+.about-hero {
+  background: var(--lime-soft);
+  padding: 48px 0 40px;
+  text-align: center;
+}
+.about-hero h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 30px;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+.about-hero p {
+  font-size: 14.5px;
+  color: var(--ink-soft);
+  max-width: 540px;
+  margin: 0 auto;
+  line-height: 1.9;
+}
+
+/* ============================================================
+   設計細節列（Block 主結構 + Flex 圖文交錯）
+   ============================================================ */
+.detail-row {
+  /* FLEX */
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  align-items: center;
+  padding: 48px 0;
+  border-bottom: 1px solid rgba(74,68,88,.08);
+}
+.detail-row:last-child { border-bottom: none; }
+.detail-row.reverse { flex-direction: column; }
+
+.detail-photo {
+  width: 100%;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(74,68,88,.12);
+}
+.detail-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+.detail-text { width: 100%; }
+.detail-num {
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--lavender);
+  letter-spacing: .1em;
+  margin-bottom: 10px;
+  display: block;
+}
+.detail-text h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 21px;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+.detail-text p {
+  font-size: 14.5px;
+  color: var(--ink-soft);
+  line-height: 1.95;
+}
+
+/* ============================================================
+   實拍照片牆 (Grid 版型)
+   ============================================================ */
+.photo-wall {
+  background: var(--cream);
+  padding: 64px 0;
+}
+
+/* 拆解過程：三張直式照片並排，紫底留白邊框 (Flex 版型) */
+.unbox-row {
+  /* FLEX */
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--lavender-bg);
+  padding: 28px 20px;
+}
+.unbox-photo {
+  background: var(--white);
+  overflow: hidden;
+}
+.unbox-photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ============================================================
+   設計師介紹 (Flex 版型)
+   ============================================================ */
+.designer-section {
+  background: var(--lavender-bg);
+}
+.designer-row {
+  /* FLEX */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+}
+.designer-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 8px 20px rgba(74,68,88,.15);
+}
+.designer-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.designer-row h3 {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--white);
+}
+.designer-role {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  color: rgba(255,255,255,.75);
+  letter-spacing: .05em;
+}
+.designer-bio {
+  font-size: 14px;
+  color: rgba(255,255,255,.88);
+  max-width: 520px;
+  line-height: 1.95;
+}
+
+/* ============================================================
+   RWD — 桌機（≥ 1024px）
+   ============================================================ */
+@media (min-width: 1024px) {
+  .about-hero { padding: 64px 0 52px; }
+  .about-hero h1 { font-size: 38px; }
+  .about-hero p { font-size: 15.5px; }
+
+  .detail-row { flex-direction: row; gap: 56px; padding: 72px 0; text-align: left; }
+  .detail-row.reverse { flex-direction: row-reverse; }
+  .detail-photo { width: 50%; }
+  .detail-text { width: 50%; }
+  .detail-text h3 { font-size: 24px; }
+  .detail-text p { font-size: 15px; }
+
+  .unbox-row { flex-direction: row; gap: 24px; padding: 48px 40px; }
+  .unbox-photo { flex: 1 1 0; min-width: 0; }
+
+  .designer-row { flex-direction: row; text-align: left; gap: 32px; }
+  .designer-avatar { width: 110px; height: 110px; font-size: 32px; flex-shrink: 0; }
+}

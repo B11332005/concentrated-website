@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>八種風味｜CoNceNTRATed.</title>
+  <meta name="description" content="探索 CoNceNTRATed. 的八種風味——探索、挑戰、成就、成長、獨特、焦慮、肯定、未知，兩兩對立卻互補的自我面向。">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/flavors.css">
+</head>
+<body>
+
+  <!-- 導覽列 -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="nav-logo">
+        <span class="eng" style="font-size:18px;font-weight:500;color:var(--ink);">CoNceNTRATed.</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">首頁</a>
+        <a href="flavors.html" class="nav-link current">八種風味</a>
+        <a href="about.html" class="nav-link">關於包裝</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="開啟選單">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu">
+      <a href="index.html">首頁</a>
+      <a href="flavors.html">八種風味</a>
+      <a href="about.html">關於包裝</a>
+    </nav>
+  </header>
+
+  <!-- 頁首 -->
+  <section class="flavors-hero">
+    <div class="container">
+      <span class="eyebrow">Eight Blends</span>
+      <h1>八種風味，八個面向</h1>
+      <p>每一包都代表一種特質，兩兩對立、彼此呼應。那些看似不協調的部分，最終成為組成自我的必要成分。</p>
+    </div>
+  </section>
+
+  <!-- =====================
+       2x2 輪播：八種風味交替展示 (Grid 版型)
+       ===================== -->
+  <div class="flavor-carousel" id="flavorCarousel">
+
+    <div class="carousel-set active" data-set="0">
+      <div class="flavor-tile-full" id="search">
+        <img src="images/flavors/01-search.jpg" alt="01 探索 Search 風味包" loading="lazy">
+      </div>
+      <div class="flavor-tile-full" id="anxiety">
+        <img src="images/flavors/06-anxiety.jpg" alt="06 焦慮 Anxiety 風味包" loading="lazy">
+      </div>
+      <div class="flavor-tile-full" id="affirmation">
+        <img src="images/flavors/07-validation.jpg" alt="07 肯定 Validation 風味包" loading="lazy">
+      </div>
+      <div class="flavor-tile-full" id="growth">
+        <img src="images/flavors/04-growth.jpg" alt="04 成長 Growth 風味包" loading="lazy">
+      </div>
+    </div>
+
+    <div class="carousel-set" data-set="1">
+      <div class="flavor-tile-full" id="unique">
+        <img src="images/flavors/05-unique.jpg" alt="05 獨特 Unique 風味包" loading="lazy">
+      </div>
+      <div class="flavor-tile-full" id="challenge">
+        <img src="images/flavors/02-challenge.jpg" alt="02 挑戰 Challenge 風味包" loading="lazy">
+      </div>
+      <div class="flavor-tile-full" id="achievement">
+        <img src="images/flavors/03-achievement.jpg" alt="03 成就 Achievement 風味包" loading="lazy">
+      </div>
+      <div class="flavor-tile-full" id="unknown">
+        <img src="images/flavors/08-unknown.jpg" alt="08 未知 Unknown 風味包" loading="lazy">
+      </div>
+    </div>
+
+    <!-- 輪播指示點 -->
+    <div class="carousel-dots">
+      <button class="carousel-dot active" data-index="0" aria-label="顯示第一組風味"></button>
+      <button class="carousel-dot" data-index="1" aria-label="顯示第二組風味"></button>
+    </div>
+  </div>
+
+  <!-- =====================
+       收尾區：置中大圖 + Logo 標準字 (Block 版型，呼應原作排版)
+       ===================== -->
+  <section class="flavors-closing">
+    <div class="closing-photo">
+      <img src="images/photos/product-fanned.png" alt="八種風味扇形展開">
+    </div>
+    <div class="closing-logo">
+      <img src="images/logo/logo-combo-purple-new.png" alt="CoNceNTRATed. 綜合沖泡包 Assorted Instant Mixes" class="closing-wordmark">
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" style="text-align:center;">
+    <div class="container">
+      <span class="eyebrow">Next</span>
+      <h2 class="section-title">想知道這八包是怎麼被包起來的嗎？</h2>
+      <div style="height:24px"></div>
+      <a href="about.html" class="btn-outline eng">View the Packaging</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <span class="eng" style="font-size:16px;font-weight:500;">CoNceNTRATed.</span>
+      </div>
+      <nav class="footer-nav">
+        <a href="index.html">首頁</a>
+        <a href="flavors.html">八種風味</a>
+        <a href="about.html">關於包裝</a>
+      </nav>
+      <p class="footer-note eng">© 2026 CoNceNTRATed. — Assorted Instant Mixes. A self-portrait, brewed.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

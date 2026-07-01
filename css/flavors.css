@@ -1,0 +1,131 @@
+/* ============================================================
+   flavors.css — 八種風味頁（2x2 輪播 + 收尾大圖）
+   ============================================================ */
+
+.flavors-hero {
+  background: var(--lavender-bg);
+  padding: 48px 0 40px;
+  text-align: center;
+}
+.flavors-hero .eyebrow { color: rgba(255,255,255,.85); }
+.flavors-hero h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 30px;
+  color: var(--white);
+  margin-bottom: 14px;
+}
+.flavors-hero p {
+  font-size: 14.5px;
+  color: rgba(255,255,255,.85);
+  max-width: 520px;
+  margin: 0 auto;
+  line-height: 1.9;
+}
+
+/* ============================================================
+   2x2 輪播 (Grid 版型) — 每 2 秒交替顯示兩組風味
+   ============================================================ */
+.flavor-carousel {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1800 / 1014;
+  overflow: hidden;
+}
+
+.carousel-set {
+  /* GRID */
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  opacity: 0;
+  transition: opacity 1s ease;
+  pointer-events: none;
+}
+.carousel-set.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.flavor-tile-full {
+  display: block;
+  overflow: hidden;
+  line-height: 0;
+}
+.flavor-tile-full img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.carousel-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  /* FLEX */
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+}
+.carousel-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.55);
+  border: 1px solid rgba(74,68,88,.25);
+  transition: background var(--trans);
+}
+.carousel-dot.active { background: var(--white); }
+
+/* ============================================================
+   收尾區 (Block 版型) — 置中大圖 + Logo 標準字
+   ============================================================ */
+.flavors-closing {
+  display: block;
+  background: #F1EFE9;
+  padding: 56px 20px 64px;
+  text-align: center;
+}
+
+.closing-photo {
+  max-width: 440px;
+  margin: 0 auto;
+}
+.closing-photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.closing-logo {
+  margin-top: 36px;
+  max-width: 360px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.closing-wordmark {
+  width: 100%;
+  height: auto;
+  display: block;
+  opacity: .85;
+}
+
+/* ============================================================
+   RWD — 桌機（≥ 1024px）
+   ============================================================ */
+@media (min-width: 1024px) {
+  .flavors-hero { padding: 64px 0 52px; }
+  .flavors-hero h1 { font-size: 38px; }
+  .flavors-hero p { font-size: 15.5px; }
+
+  .carousel-dots { bottom: 24px; gap: 10px; }
+  .carousel-dot { width: 10px; height: 10px; }
+
+  .flavors-closing { padding: 80px 20px 88px; }
+  .closing-photo { max-width: 560px; }
+  .closing-logo { max-width: 460px; margin-top: 48px; }
+}
